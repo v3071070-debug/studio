@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>forma® — Design & Brand Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:    #f5f2ee;
+  --bg2:   #eeebe5;
+  --ink:   #141210;
+  --ink2:  #2a2620;
+  --muted: #7a7570;
+  --line:  rgba(20,18,16,.1);
+  --line2: rgba(20,18,16,.18);
+  --accent:#d4501a;
+  --white: #ffffff;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Instrument Sans', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  height: 56px; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 36px;
+  background: rgba(245,242,238,.9);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 18px; color: var(--ink);
+  text-decoration: none; display: flex; align-items: center; gap: 2px;
+}
+.nav-logo sup { font-size: 10px; font-family: 'Instrument Sans', sans-serif; margin-top: -6px; }
+.nav-center { display: flex; gap: 0; list-style: none; }
+.nav-center li a {
+  font-size: 12px; font-weight: 500; color: var(--muted);
+  text-decoration: none; padding: 6px 16px;
+  letter-spacing: .3px; transition: color .2s;
+  display: flex; align-items: center; gap: 5px;
+}
+.nav-center li a:hover { color: var(--ink); }
+.nav-center li a .cnt {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px; color: var(--accent); font-weight: 500;
+}
+.nav-right { display: flex; align-items: center; gap: 16px; }
+.nav-time {
+  font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted);
+}
+.nav-cta {
+  font-size: 12px; font-weight: 600; color: var(--ink);
+  background: var(--ink); color: var(--bg);
+  padding: 7px 18px; border-radius: 100px;
+  text-decoration: none; transition: opacity .2s;
+  letter-spacing: .3px;
+}
+.nav-cta:hover { opacity: .8; }
+.hbg { display: none; flex-direction: column; gap: 4px; background: none; border: none; cursor: pointer; padding: 4px; }
+.hbg span { width: 20px; height: 1.5px; background: var(--ink); display: block; }
+.mob-nav {
+  display: none; position: fixed; top: 56px; left: 0; right: 0; z-index: 199;
+  background: rgba(245,242,238,.98); backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--line); padding: 16px 24px 24px;
+  flex-direction: column; gap: 0;
+}
+.mob-nav.open { display: flex; }
+.mob-nav a {
+  font-size: 15px; font-weight: 500; color: var(--muted);
+  text-decoration: none; padding: 13px 0;
+  border-bottom: 1px solid var(--line); transition: color .2s;
+}
+.mob-nav a:hover { color: var(--ink); }
+
+/* ── HERO ── */
+.hero {
+  padding-top: 56px; min-height: 100vh;
+  display: grid; grid-template-rows: auto 1fr auto;
+  position: relative;
+}
+.hero-top {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 28px 36px 0;
+  border-bottom: 1px solid var(--line); padding-bottom: 20px;
+}
+.hero-slots {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--white); border: 1px solid var(--line2);
+  border-radius: 100px; padding: 6px 14px;
+}
+.hero-slots-dot { width: 7px; height: 7px; background: #3cba6e; border-radius: 50%; animation: blink 2s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+.hero-slots-text { font-size: 12px; font-weight: 500; color: var(--ink); }
+.hero-slots-text span { color: var(--accent); font-weight: 700; }
+.hero-index {
+  font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted);
+}
+
+/* hero main */
+.hero-main {
+  display: grid; grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--line);
+}
+.hero-left {
+  padding: 60px 36px 60px;
+  border-right: 1px solid var(--line);
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.hero-label {
+  font-family: 'DM Mono', monospace; font-size: 10px;
+  font-weight: 500; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 24px;
+  display: flex; align-items: center; gap: 8px;
+}
+.hero-label::before { content: '/001/'; color: var(--accent); }
+.hero-h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(52px, 6vw, 88px); line-height: .94;
+  letter-spacing: -2px; color: var(--ink);
+  margin-bottom: 32px;
+}
+.hero-h1 em { font-style: italic; }
+.hero-desc {
+  font-size: 15px; font-weight: 400; color: var(--muted);
+  line-height: 1.75; max-width: 380px; margin-bottom: 40px;
+}
+.hero-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn-dark {
+  background: var(--ink); color: var(--bg);
+  padding: 12px 24px; border-radius: 100px;
+  font-size: 13px; font-weight: 600; letter-spacing: .2px;
+  text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+  transition: opacity .2s, transform .2s;
+}
+.btn-dark:hover { opacity: .82; transform: translateY(-1px); }
+.btn-outline {
+  background: transparent; color: var(--ink);
+  padding: 12px 24px; border-radius: 100px;
+  font-size: 13px; font-weight: 600; letter-spacing: .2px;
+  border: 1px solid var(--line2); text-decoration: none;
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: all .2s;
+}
+.btn-outline:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+.hero-right {
+  position: relative; overflow: hidden; background: var(--bg2);
+  display: flex; align-items: flex-end; min-height: 500px;
+}
+.hero-img-label {
+  position: absolute; top: 24px; left: 24px;
+  font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted);
+  background: rgba(245,242,238,.8); border: 1px solid var(--line);
+  padding: 5px 12px; border-radius: 100px; backdrop-filter: blur(8px);
+}
+.hero-big-text {
+  position: absolute; bottom: -12px; left: -8px; right: 0;
+  font-family: 'DM Serif Display', serif; font-style: italic;
+  font-size: clamp(80px, 12vw, 160px); letter-spacing: -4px; line-height: 1;
+  color: rgba(20,18,16,.06); white-space: nowrap; pointer-events: none;
+  user-select: none;
+}
+.hero-person {
+  position: relative; z-index: 2;
+  width: 100%; padding: 24px;
+  display: flex; align-items: center; gap: 14px;
+}
+.hero-person-avatar {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: var(--bg2); border: 2px solid var(--line2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; flex-shrink: 0;
+  overflow: hidden;
+}
+.hero-person-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.hero-person-name { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
+.hero-person-role { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); }
+.hero-person-btn {
+  margin-left: auto;
+  background: var(--ink); color: var(--bg);
+  padding: 8px 18px; border-radius: 100px;
+  font-size: 12px; font-weight: 600;
+  text-decoration: none; white-space: nowrap;
+  transition: opacity .2s;
+}
+.hero-person-btn:hover { opacity: .8; }
+
+.hero-bottom {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+}
+.hstat {
+  padding: 24px 32px; border-right: 1px solid var(--line);
+  transition: background .2s;
+}
+.hstat:hover { background: var(--bg2); }
+.hstat:last-child { border-right: none; }
+.hstat-n {
+  font-family: 'DM Serif Display', serif; font-size: 36px;
+  color: var(--ink); line-height: 1; margin-bottom: 4px; letter-spacing: -1px;
+}
+.hstat-l {
+  font-family: 'DM Mono', monospace; font-size: 10px;
+  color: var(--muted); letter-spacing: 1px; text-transform: uppercase;
+}
+
+/* ── CLIENTS ── */
+.clients-strip {
+  border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; overflow: hidden; height: 56px;
+}
+.clients-label {
+  font-family: 'DM Mono', monospace; font-size: 10px;
+  color: var(--muted); letter-spacing: 1.5px; text-transform: uppercase;
+  padding: 0 28px; white-space: nowrap; border-right: 1px solid var(--line);
+  height: 100%; display: flex; align-items: center;
+}
+.clients-track {
+  display: flex; animation: slidein 25s linear infinite; white-space: nowrap;
+  align-items: center; gap: 0;
+}
+.client-item {
+  font-family: 'DM Serif Display', serif; font-size: 15px;
+  color: var(--muted); padding: 0 32px; display: inline-flex;
+  align-items: center; gap: 16px; height: 56px;
+  border-right: 1px solid var(--line);
+  transition: color .2s;
+}
+.client-item:hover { color: var(--ink); }
+@keyframes slidein { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* ── SERVICES ── */
+#services { background: var(--white); }
+.section { padding: 100px 36px; }
+.sec-header {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 40px; margin-bottom: 72px; align-items: end;
+}
+.sec-tag {
+  font-family: 'DM Mono', monospace; font-size: 10px;
+  font-weight: 500; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 16px;
+}
+.sec-h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(36px, 4vw, 56px); line-height: 1.02;
+  letter-spacing: -1.5px; color: var(--ink);
+}
+.sec-h2 em { font-style: italic; }
+.sec-desc {
+  font-size: 15px; font-weight: 400; color: var(--muted);
+  line-height: 1.8; max-width: 380px;
+}
+.sec-desc-bottom { align-self: flex-end; }
+
+.srv-list { display: flex; flex-direction: column; gap: 0; }
+.srv-row {
+  display: grid; grid-template-columns: 64px 1fr auto;
+  gap: 0; align-items: center;
+  border-top: 1px solid var(--line);
+  padding: 28px 0; cursor: default;
+  transition: background .2s; position: relative;
+}
+.srv-row:last-child { border-bottom: 1px solid var(--line); }
+.srv-row::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0;
+  height: 1px; background: var(--ink); transform: scaleX(0);
+  transition: transform .4s; transform-origin: left;
+}
+.srv-row:hover::after { transform: scaleX(1); }
+.srv-row:hover { background: var(--bg); padding-left: 12px; }
+.srv-num {
+  font-family: 'DM Mono', monospace; font-size: 11px;
+  color: var(--muted); letter-spacing: 1px;
+}
+.srv-name {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(20px, 2.5vw, 30px); color: var(--ink);
+  letter-spacing: -.5px;
+}
+.srv-name em { font-style: italic; color: var(--muted); font-size: .8em; margin-left: 12px; }
+.srv-tags { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.srv-tag {
+  font-family: 'DM Mono', monospace; font-size: 10px; font-weight: 500;
+  padding: 4px 10px; border: 1px solid var(--line2);
+  border-radius: 100px; color: var(--muted); letter-spacing: .5px;
+}
+
+/* ── WORK ── */
+#work { background: var(--bg); }
+.work-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1px; background: var(--line); margin-top: 64px;
+}
+.wcard {
+  background: var(--bg); padding: 40px;
+  min-height: 320px; position: relative; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: space-between;
+  transition: background .3s; cursor: default;
+}
+.wcard:hover { background: var(--white); }
+.wcard-bg {
+  position: absolute; bottom: -20px; right: -20px;
+  font-size: 120px; opacity: .04; user-select: none; pointer-events: none;
+  transition: opacity .3s, transform .4s;
+}
+.wcard:hover .wcard-bg { opacity: .08; transform: scale(1.05); }
+.wcard-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.wcard-num {
+  font-family: 'DM Mono', monospace; font-size: 10px;
+  color: var(--muted); letter-spacing: 1px;
+}
+.wcard-year {
+  font-family: 'DM Mono', monospace; font-size: 10px;
+  color: var(--muted);
+}
+.wcard-name {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(22px, 2.5vw, 32px); color: var(--ink);
+  letter-spacing: -.5px; line-height: 1.1; margin: 20px 0 10px;
+}
+.wcard-desc {
+  font-size: 13px; color: var(--muted); line-height: 1.7;
+  margin-bottom: 20px; max-width: 340px;
+}
+.wcard-footer { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.wtag {
+  font-family: 'DM Mono', monospace; font-size: 10px;
+  color: var(--muted); padding: 3px 10px;
+  border: 1px solid var(--line2); border-radius: 100px; letter-spacing: .5px;
+}
+.wcard-link {
+  font-size: 12px; font-weight: 600; color: var(--ink);
+  text-decoration: none; display: flex; align-items: center; gap: 6px;
+  transition: gap .2s;
+}
+.wcard-link:hover { gap: 12px; }
+.wcard.featured {
+  grid-column: span 2; min-height: 240px; flex-direction: row;
+  align-items: center; gap: 60px;
+}
+.wcard.featured .wcard-content { flex: 1; }
+.wcard.featured .wcard-visual {
+  width: 280px; height: 200px; flex-shrink: 0;
+  background: var(--bg2); border: 1px solid var(--line);
+  border-radius: 16px; display: flex; align-items: center; justify-content: center;
+  font-size: 64px;
+}
+
+/* ── PROCESS ── */
+#process { background: var(--white); }
+.process-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: start; margin-top: 64px;
+}
+.process-steps { display: flex; flex-direction: column; gap: 0; }
+.pstep {
+  display: grid; grid-template-columns: 48px 1fr;
+  gap: 24px; padding: 28px 0;
+  border-bottom: 1px solid var(--line);
+  transition: padding-left .2s; cursor: default;
+}
+.pstep:hover { padding-left: 10px; }
+.pstep-num {
+  font-family: 'DM Mono', monospace; font-size: 11px;
+  color: var(--accent); letter-spacing: 1px; padding-top: 3px;
+}
+.pstep-title {
+  font-family: 'DM Serif Display', serif; font-size: 20px;
+  color: var(--ink); margin-bottom: 8px; letter-spacing: -.3px;
+}
+.pstep-desc {
+  font-size: 13px; color: var(--muted); line-height: 1.7;
+}
+.process-right {
+  position: sticky; top: 80px;
+}
+.process-card {
+  background: var(--bg); border: 1px solid var(--line);
+  border-radius: 20px; padding: 36px; margin-bottom: 16px;
+}
+.process-card-icon { font-size: 32px; margin-bottom: 16px; }
+.process-card-title {
+  font-family: 'DM Serif Display', serif; font-size: 22px;
+  color: var(--ink); margin-bottom: 10px; letter-spacing: -.3px;
+}
+.process-card-desc { font-size: 13px; color: var(--muted); line-height: 1.7; }
+.process-quote {
+  background: var(--ink); border-radius: 20px; padding: 32px;
+  position: relative; overflow: hidden;
+}
+.process-quote::before {
+  content: '"'; position: absolute; top: -10px; left: 20px;
+  font-family: 'DM Serif Display', serif; font-style: italic;
+  font-size: 120px; color: rgba(255,255,255,.06); line-height: 1;
+}
+.process-quote p {
+  font-family: 'DM Serif Display', serif; font-style: italic;
+  font-size: 18px; color: var(--bg); line-height: 1.6;
+  margin-bottom: 20px; position: relative;
+}
+.process-quote-author {
+  font-family: 'DM Mono', monospace; font-size: 11px;
+  color: rgba(245,242,238,.45); letter-spacing: 1px;
+}
+
+/* ── ABOUT ── */
+#about { background: var(--bg2); }
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: center; margin-top: 64px;
+}
+.about-text p {
+  font-size: 15px; color: var(--muted); line-height: 1.85;
+  margin-bottom: 16px;
+}
+.about-text p:last-child { margin-bottom: 0; }
+.about-pullquote {
+  border-left: 2px solid var(--accent); padding-left: 20px;
+  margin: 28px 0;
+  font-family: 'DM Serif Display', serif; font-style: italic;
+  font-size: 18px; color: var(--ink); line-height: 1.55;
+}
+.about-team-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+}
+.tcard {
+  background: var(--white); border: 1px solid var(--line);
+  border-radius: 16px; overflow: hidden;
+  transition: all .3s;
+}
+.tcard:hover { border-color: var(--line2); transform: translateY(-3px); }
+.tcard-img {
+  height: 180px; background: var(--bg2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 56px; position: relative; overflow: hidden;
+}
+.tcard-body { padding: 18px; }
+.tcard-name {
+  font-family: 'DM Serif Display', serif; font-size: 17px;
+  color: var(--ink); margin-bottom: 3px;
+}
+.tcard-role {
+  font-family: 'DM Mono', monospace; font-size: 10px;
+  color: var(--accent); letter-spacing: 1px; text-transform: uppercase;
+}
+
+/* ── TESTIMONIALS ── */
+#testimonials { background: var(--white); }
+.testi-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 16px; margin-top: 64px;
+}
+.rcard {
+  background: var(--bg); border: 1px solid var(--line);
+  border-radius: 16px; padding: 28px;
+  transition: all .3s;
+}
+.rcard:hover { background: var(--white); border-color: var(--line2); transform: translateY(-3px); }
+.rcard-stars { color: var(--accent); font-size: 13px; letter-spacing: 2px; margin-bottom: 16px; }
+.rcard-text {
+  font-family: 'DM Serif Display', serif; font-style: italic;
+  font-size: 15px; color: var(--ink); line-height: 1.65;
+  margin-bottom: 20px;
+}
+.rcard-footer {
+  padding-top: 16px; border-top: 1px solid var(--line);
+  display: flex; align-items: center; gap: 12px;
+}
+.rcard-av {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--bg2); border: 1px solid var(--line2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; flex-shrink: 0;
+}
+.rcard-name { font-size: 13px; font-weight: 600; color: var(--ink); }
+.rcard-co { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); }
+
+/* ── CONTACT ── */
+#contact { background: var(--bg); }
+.contact-wrap {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: start; margin-top: 64px;
+}
+.contact-left p {
+  font-size: 15px; color: var(--muted); line-height: 1.8; margin-bottom: 36px;
+}
+.cinfo-list { display: flex; flex-direction: column; gap: 0; }
+.cinfo {
+  display: flex; gap: 16px; padding: 18px 0;
+  border-bottom: 1px solid var(--line); align-items: center;
+}
+.cinfo-ico {
+  width: 36px; height: 36px; background: var(--white);
+  border: 1px solid var(--line); border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; flex-shrink: 0;
+}
+.cinfo-lbl { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--muted); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 3px; }
+.cinfo-val { font-size: 14px; font-weight: 500; color: var(--ink); }
+.cinfo-val a { color: var(--accent); text-decoration: none; }
+
+.cform {
+  background: var(--white); border: 1px solid var(--line);
+  border-radius: 20px; padding: 40px;
+}
+.cform-title {
+  font-family: 'DM Serif Display', serif; font-size: 24px;
+  color: var(--ink); margin-bottom: 4px; letter-spacing: -.5px;
+}
+.cform-sub { font-size: 13px; color: var(--muted); margin-bottom: 28px; }
+.fg { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.frow { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.flbl {
+  font-family: 'DM Mono', monospace; font-size: 9px;
+  font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted);
+}
+.finp, .fsel, .ftxt {
+  background: var(--bg); border: 1px solid var(--line2);
+  color: var(--ink); padding: 12px 16px; border-radius: 10px;
+  font-family: 'Instrument Sans', sans-serif; font-size: 14px;
+  outline: none; transition: border-color .2s; -webkit-appearance: none;
+}
+.fsel option { background: var(--white); }
+.finp:focus, .fsel:focus, .ftxt:focus { border-color: var(--ink); }
+.finp::placeholder, .ftxt::placeholder { color: var(--muted); }
+.ftxt { min-height: 100px; resize: vertical; }
+.fsub {
+  width: 100%; background: var(--ink); color: var(--bg);
+  padding: 13px; border-radius: 100px; border: none; cursor: pointer;
+  font-family: 'Instrument Sans', sans-serif; font-weight: 600; font-size: 14px;
+  margin-top: 6px; transition: opacity .2s, transform .2s; letter-spacing: .2px;
+}
+.fsub:hover { opacity: .85; transform: translateY(-1px); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--ink); padding: 56px 36px 32px;
+}
+.ft-top {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px; padding-bottom: 48px;
+  border-bottom: 1px solid rgba(255,255,255,.08); margin-bottom: 28px;
+}
+.ft-logo {
+  font-family: 'DM Serif Display', serif; font-size: 22px;
+  color: var(--bg); margin-bottom: 4px;
+}
+.ft-logo sup { font-size: 12px; font-family: 'Instrument Sans', sans-serif; }
+.ft-tagline { font-family: 'DM Mono', monospace; font-size: 10px; color: rgba(245,242,238,.3); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 16px; }
+.ft-desc { font-size: 13px; color: rgba(245,242,238,.4); line-height: 1.75; margin-bottom: 22px; max-width: 240px; }
+.ft-socials { display: flex; gap: 8px; }
+.ftsoc {
+  width: 34px; height: 34px; border-radius: 8px;
+  border: 1px solid rgba(255,255,255,.1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; color: rgba(245,242,238,.35);
+  text-decoration: none; transition: all .2s;
+}
+.ftsoc:hover { background: rgba(255,255,255,.08); color: var(--bg); }
+.ft-col-h {
+  font-family: 'DM Mono', monospace; font-size: 9px;
+  font-weight: 500; letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(245,242,238,.3); margin-bottom: 16px;
+}
+.ft-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.ft-links a { font-size: 13px; color: rgba(245,242,238,.45); text-decoration: none; transition: color .2s; }
+.ft-links a:hover { color: var(--bg); }
+.ft-bottom {
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 12px;
+}
+.ft-copy { font-family: 'DM Mono', monospace; font-size: 11px; color: rgba(245,242,238,.2); }
+.ft-crafted { font-family: 'DM Mono', monospace; font-size: 11px; color: rgba(245,242,238,.2); display: flex; align-items: center; gap: 6px; }
+.ft-crafted span { color: var(--accent); }
+
+/* ── FLOAT ── */
+.float {
+  position: fixed; bottom: 28px; right: 28px; z-index: 100;
+  background: var(--ink); color: var(--bg);
+  padding: 11px 20px; border-radius: 100px;
+  font-size: 12px; font-weight: 600; letter-spacing: .3px;
+  box-shadow: 0 8px 28px rgba(20,18,16,.25);
+  text-decoration: none; display: flex; align-items: center; gap: 8px;
+  transition: all .2s; animation: floatUp 3s ease-in-out infinite;
+}
+.float:hover { background: var(--accent); transform: translateY(-2px); }
+@keyframes floatUp { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+
+/* ── REVEAL ── */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s, transform .7s; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.d1 { transition-delay: .1s; } .d2 { transition-delay: .2s; } .d3 { transition-delay: .3s; }
+
+/* ── MOBILE ── */
+@media (max-width: 960px) {
+  nav { padding: 0 20px; }
+  .nav-center, .nav-cta, .nav-time { display: none; }
+  .hbg { display: flex; }
+  .section { padding: 72px 20px; }
+  .hero-top { padding: 20px 20px 16px; }
+  .hero-main { grid-template-columns: 1fr; }
+  .hero-left { padding: 40px 20px; border-right: none; border-bottom: 1px solid var(--line); }
+  .hero-right { min-height: 280px; }
+  .hero-bottom { grid-template-columns: 1fr 1fr; }
+  .hstat { padding: 18px 20px; }
+  .sec-header { grid-template-columns: 1fr; gap: 20px; }
+  .srv-row { grid-template-columns: 48px 1fr; gap: 12px; }
+  .srv-tags { display: none; }
+  .work-grid { grid-template-columns: 1fr; gap: 0; }
+  .wcard.featured { grid-column: span 1; flex-direction: column; }
+  .wcard.featured .wcard-visual { width: 100%; height: 140px; }
+  .process-grid { grid-template-columns: 1fr; gap: 48px; }
+  .process-right { position: static; }
+  .about-grid { grid-template-columns: 1fr; gap: 48px; }
+  .about-team-grid { grid-template-columns: 1fr 1fr; }
+  .testi-grid { grid-template-columns: 1fr; }
+  .contact-wrap { grid-template-columns: 1fr; gap: 48px; }
+  .ft-top { grid-template-columns: 1fr; gap: 32px; }
+  footer { padding: 48px 20px 28px; }
+  .clients-strip { overflow: hidden; }
+}
+@media (max-width: 600px) {
+  .hero-bottom { grid-template-columns: 1fr 1fr; }
+  .hero-btns { flex-direction: column; }
+  .btn-dark, .btn-outline { width: 100%; justify-content: center; }
+  .about-team-grid { grid-template-columns: 1fr; }
+  .frow { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">forma<sup>®</sup></a>
+  <ul class="nav-center">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#work">Work <span class="cnt">27</span></a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#about">Studio</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-time" id="navTime"></div>
+    <a href="#contact" class="nav-cta">Let's talk</a>
+  </div>
+  <button class="hbg" id="hbg"><span></span><span></span><span></span></button>
+</nav>
+<div class="mob-nav" id="mobNav">
+  <a href="#services">Services</a>
+  <a href="#work">Work</a>
+  <a href="#process">Process</a>
+  <a href="#about">Studio</a>
+  <a href="#contact" style="color:var(--accent)">Let's talk →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-top">
+    <div class="hero-slots">
+      <div class="hero-slots-dot"></div>
+      <div class="hero-slots-text"><span>3</span> open slots for Q3 2025</div>
+    </div>
+    <div class="hero-index">
+      <span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted)">/001/ — Design & Brand Studio</span>
+    </div>
+  </div>
+
+  <div class="hero-main">
+    <div class="hero-left">
+      <div>
+        <div class="hero-label">Web Design · Branding · Digital</div>
+        <h1 class="hero-h1">
+          We make<br>
+          brands that<br>
+          <em>people remember</em>
+        </h1>
+        <p class="hero-desc">
+          forma® is a boutique design studio crafting distinctive websites, brand identities, and digital experiences for forward-thinking businesses.
+        </p>
+        <div class="hero-btns">
+          <a href="#contact" class="btn-dark">Start a project →</a>
+          <a href="#work" class="btn-outline">See our work</a>
+        </div>
+      </div>
+      <div style="margin-top:48px;padding-top:28px;border-top:1px solid var(--line);display:flex;align-items:center;gap:16px">
+        <div style="display:flex">
+          <div style="width:32px;height:32px;border-radius:50%;background:var(--bg2);border:2px solid var(--white);margin-right:-10px;display:flex;align-items:center;justify-content:center;font-size:14px">👤</div>
+          <div style="width:32px;height:32px;border-radius:50%;background:var(--bg2);border:2px solid var(--white);margin-right:-10px;display:flex;align-items:center;justify-content:center;font-size:14px">👤</div>
+          <div style="width:32px;height:32px;border-radius:50%;background:var(--bg2);border:2px solid var(--white);display:flex;align-items:center;justify-content:center;font-size:14px">👤</div>
+        </div>
+        <div>
+          <div style="font-size:13px;font-weight:600;color:var(--ink)">4.9 / 5 rating</div>
+          <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--muted)">Based on 180+ reviews</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-img-label">forma® — Studio 2025</div>
+      <div class="hero-big-text">Design</div>
+      <div class="hero-person">
+        <div class="hero-person-avatar">🙋‍♀️</div>
+        <div>
+          <div class="hero-person-name">Maya Chen — Studio Lead</div>
+          <div class="hero-person-role">Available for new projects</div>
+        </div>
+        <a href="#contact" class="hero-person-btn">Book a call</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-bottom">
+    <div class="hstat">
+      <div class="hstat-n">7+</div>
+      <div class="hstat-l">Years active</div>
+    </div>
+    <div class="hstat">
+      <div class="hstat-n">120</div>
+      <div class="hstat-l">Projects done</div>
+    </div>
+    <div class="hstat">
+      <div class="hstat-n">98%</div>
+      <div class="hstat-l">Satisfied clients</div>
+    </div>
+    <div class="hstat">
+      <div class="hstat-n">14</div>
+      <div class="hstat-l">Awards won</div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<div class="clients-strip">
+  <div class="clients-label">Our clients</div>
+  <div style="overflow:hidden;flex:1">
+    <div class="clients-track">
+      <div class="client-item">Monolith</div>
+      <div class="client-item">Veridian</div>
+      <div class="client-item">Artisan Co.</div>
+      <div class="client-item">Kova Studios</div>
+      <div class="client-item">Nuvelo</div>
+      <div class="client-item">Stratum</div>
+      <div class="client-item">Pinewave</div>
+      <div class="client-item">Elara</div>
+      <div class="client-item">Monolith</div>
+      <div class="client-item">Veridian</div>
+      <div class="client-item">Artisan Co.</div>
+      <div class="client-item">Kova Studios</div>
+      <div class="client-item">Nuvelo</div>
+      <div class="client-item">Stratum</div>
+      <div class="client-item">Pinewave</div>
+      <div class="client-item">Elara</div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services" class="section">
+  <div class="sec-header reveal">
+    <div>
+      <div class="sec-tag">/002/ — What we do</div>
+      <h2 class="sec-h2">Services that<br><em>move the needle</em></h2>
+    </div>
+    <p class="sec-desc sec-desc-bottom">
+      We focus on a tight set of disciplines so we can be genuinely exceptional at each one — not mediocre at everything.
+    </p>
+  </div>
+  <div class="srv-list reveal">
+    <div class="srv-row">
+      <div class="srv-num">/01</div>
+      <div class="srv-name">Brand Identity <em>& Strategy</em></div>
+      <div class="srv-tags">
+        <span class="srv-tag">Logo</span><span class="srv-tag">Guidelines</span><span class="srv-tag">Naming</span>
+      </div>
+    </div>
+    <div class="srv-row">
+      <div class="srv-num">/02</div>
+      <div class="srv-name">Web Design <em>& Development</em></div>
+      <div class="srv-tags">
+        <span class="srv-tag">Framer</span><span class="srv-tag">Webflow</span><span class="srv-tag">React</span>
+      </div>
+    </div>
+    <div class="srv-row">
+      <div class="srv-num">/03</div>
+      <div class="srv-name">UI / UX <em>Design</em></div>
+      <div class="srv-tags">
+        <span class="srv-tag">Figma</span><span class="srv-tag">Prototyping</span><span class="srv-tag">Research</span>
+      </div>
+    </div>
+    <div class="srv-row">
+      <div class="srv-num">/04</div>
+      <div class="srv-name">Motion <em>& Animation</em></div>
+      <div class="srv-tags">
+        <span class="srv-tag">After Effects</span><span class="srv-tag">Lottie</span>
+      </div>
+    </div>
+    <div class="srv-row">
+      <div class="srv-num">/05</div>
+      <div class="srv-name">Digital <em>Marketing</em></div>
+      <div class="srv-tags">
+        <span class="srv-tag">SEO</span><span class="srv-tag">Content</span><span class="srv-tag">Growth</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work" class="section" style="background:var(--bg)">
+  <div class="sec-header reveal">
+    <div>
+      <div class="sec-tag">/003/ — Selected work</div>
+      <h2 class="sec-h2">Case studies<br><em>we're proud of</em></h2>
+    </div>
+    <p class="sec-desc sec-desc-bottom">
+      A curated selection of projects across branding, web design, and digital campaigns.
+    </p>
+  </div>
+  <div class="work-grid reveal">
+    <div class="wcard featured">
+      <div class="wcard-content">
+        <div class="wcard-top">
+          <div class="wcard-num">/001</div>
+          <div class="wcard-year">2024</div>
+        </div>
+        <div class="wcard-name">Monolith — Brand Overhaul</div>
+        <p class="wcard-desc">Complete rebrand for a $40M Series B fintech — identity, design system, and website. Conversion rate up 38% post-launch.</p>
+        <div class="wcard-footer">
+          <div style="display:flex;gap:6px"><span class="wtag">Branding</span><span class="wtag">Web</span><span class="wtag">Design System</span></div>
+          <a href="#" class="wcard-link">View case →</a>
+        </div>
+      </div>
+      <div class="wcard-visual">🏛️</div>
+    </div>
+    <div class="wcard">
+      <div class="wcard-bg">🌿</div>
+      <div class="wcard-top"><div class="wcard-num">/002</div><div class="wcard-year">2024</div></div>
+      <div class="wcard-name">Nuvelo — Product Website</div>
+      <p class="wcard-desc">Website for a wellness SaaS. Built in Framer with custom animations and a conversion-first layout.</p>
+      <div class="wcard-footer">
+        <div style="display:flex;gap:6px"><span class="wtag">Framer</span><span class="wtag">Motion</span></div>
+        <a href="#" class="wcard-link">View →</a>
+      </div>
+    </div>
+    <div class="wcard">
+      <div class="wcard-bg">🎨</div>
+      <div class="wcard-top"><div class="wcard-num">/003</div><div class="wcard-year">2023</div></div>
+      <div class="wcard-name">Artisan Co. — Visual Identity</div>
+      <p class="wcard-desc">From naming to full visual identity for a luxury home goods brand. Awarded at D&AD 2024.</p>
+      <div class="wcard-footer">
+        <div style="display:flex;gap:6px"><span class="wtag">Branding</span><span class="wtag">Print</span></div>
+        <a href="#" class="wcard-link">View →</a>
+      </div>
+    </div>
+    <div class="wcard">
+      <div class="wcard-bg">⚡</div>
+      <div class="wcard-top"><div class="wcard-num">/004</div><div class="wcard-year">2023</div></div>
+      <div class="wcard-name">Kova Studios — App UI</div>
+      <p class="wcard-desc">Full UI design for a creative tools SaaS. 14 screens, component library, and dev handoff in 3 weeks.</p>
+      <div class="wcard-footer">
+        <div style="display:flex;gap:6px"><span class="wtag">UI/UX</span><span class="wtag">Figma</span></div>
+        <a href="#" class="wcard-link">View →</a>
+      </div>
+    </div>
+    <div class="wcard">
+      <div class="wcard-bg">🌐</div>
+      <div class="wcard-top"><div class="wcard-num">/005</div><div class="wcard-year">2022</div></div>
+      <div class="wcard-name">Stratum — Marketing Site</div>
+      <p class="wcard-desc">High-performance marketing website for a B2B SaaS. 2.1s load time, 94 Lighthouse score.</p>
+      <div class="wcard-footer">
+        <div style="display:flex;gap:6px"><span class="wtag">Web</span><span class="wtag">React</span></div>
+        <a href="#" class="wcard-link">View →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="section" style="background:var(--white)">
+  <div class="sec-header reveal" style="margin-bottom:0">
+    <div>
+      <div class="sec-tag">/004/ — How we work</div>
+      <h2 class="sec-h2">A process built<br><em>for results</em></h2>
+    </div>
+  </div>
+  <div class="process-grid reveal">
+    <div class="process-steps">
+      <div class="pstep">
+        <div class="pstep-num">01</div>
+        <div>
+          <div class="pstep-title">Discovery & Strategy</div>
+          <p class="pstep-desc">We start by deeply understanding your business, audience, and goals. No templates — every project starts from first principles.</p>
+        </div>
+      </div>
+      <div class="pstep">
+        <div class="pstep-num">02</div>
+        <div>
+          <div class="pstep-title">Concept & Direction</div>
+          <p class="pstep-desc">We develop 2–3 distinct creative directions. You choose, we refine. The best ideas survive honest feedback.</p>
+        </div>
+      </div>
+      <div class="pstep">
+        <div class="pstep-num">03</div>
+        <div>
+          <div class="pstep-title">Design & Build</div>
+          <p class="pstep-desc">Pixel-perfect design followed by clean, performant code. We build things that work beautifully across every device.</p>
+        </div>
+      </div>
+      <div class="pstep">
+        <div class="pstep-num">04</div>
+        <div>
+          <div class="pstep-title">Launch & Support</div>
+          <p class="pstep-desc">Smooth handoff, launch support, and ongoing care if you need it. We don't disappear after delivery.</p>
+        </div>
+      </div>
+    </div>
+    <div class="process-right">
+      <div class="process-card">
+        <div class="process-card-icon">⚡</div>
+        <div class="process-card-title">Fast turnaround</div>
+        <p class="process-card-desc">Most projects are completed in 2–6 weeks. We work in focused sprints, not endless revision loops.</p>
+      </div>
+      <div class="process-quote">
+        <p>"Working with forma® felt less like hiring an agency and more like having a world-class design team embedded in our company."</p>
+        <div class="process-quote-author">— Sarah K., CEO at Monolith</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section" style="background:var(--bg2)">
+  <div class="sec-header reveal">
+    <div>
+      <div class="sec-tag">/005/ — The studio</div>
+      <h2 class="sec-h2">A small team<br><em>with big output</em></h2>
+    </div>
+  </div>
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>forma® was founded in 2018 with one belief: that great design isn't decoration — it's a business tool. Every pixel, every word, every interaction should serve a purpose.</p>
+      <p>We're a team of six. No bloated agency structure, no account managers you'll never meet. You work directly with the people doing the work.</p>
+      <div class="about-pullquote">
+        "No generic websites. No empty promises. Just work that makes your business grow and your brand shine."
+      </div>
+      <p>We've worked with funded startups, established brands, and ambitious founders across Europe, North America, and Asia.</p>
+      <div style="margin-top:28px"><a href="#contact" class="btn-dark">Work with us →</a></div>
+    </div>
+    <div class="about-team-grid">
+      <div class="tcard">
+        <div class="tcard-img">👩‍💻</div>
+        <div class="tcard-body">
+          <div class="tcard-name">Maya Chen</div>
+          <div class="tcard-role">Studio Lead / Design</div>
+        </div>
+      </div>
+      <div class="tcard">
+        <div class="tcard-img">👨‍🎨</div>
+        <div class="tcard-body">
+          <div class="tcard-name">James Park</div>
+          <div class="tcard-role">Brand Director</div>
+        </div>
+      </div>
+      <div class="tcard">
+        <div class="tcard-img">👩‍💼</div>
+        <div class="tcard-body">
+          <div class="tcard-name">Lena Schulz</div>
+          <div class="tcard-role">UI/UX Lead</div>
+        </div>
+      </div>
+      <div class="tcard">
+        <div class="tcard-img">👨‍💻</div>
+        <div class="tcard-body">
+          <div class="tcard-name">Ravi Mehta</div>
+          <div class="tcard-role">Frontend Dev</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="section" style="background:var(--white)">
+  <div class="sec-header reveal">
+    <div>
+      <div class="sec-tag">/006/ — Client love</div>
+      <h2 class="sec-h2">What our clients<br><em>actually say</em></h2>
+    </div>
+  </div>
+  <div class="testi-grid reveal">
+    <div class="rcard">
+      <div class="rcard-stars">★★★★★</div>
+      <p class="rcard-text">"The rebrand forma® did for us completely changed how we're perceived in market. We've closed three enterprise deals citing our brand as a trust signal."</p>
+      <div class="rcard-footer">
+        <div class="rcard-av">🙋</div>
+        <div>
+          <div class="rcard-name">Sarah Kim — CEO, Monolith</div>
+          <div class="rcard-co">Brand Identity Project</div>
+        </div>
+      </div>
+    </div>
+    <div class="rcard">
+      <div class="rcard-stars">★★★★★</div>
+      <p class="rcard-text">"They delivered a website that makes us look like we're 10× bigger than we are. The process was smooth and the quality blew us away."</p>
+      <div class="rcard-footer">
+        <div class="rcard-av">🙋‍♂️</div>
+        <div>
+          <div class="rcard-name">Tom Reeves — Founder, Nuvelo</div>
+          <div class="rcard-co">Web Design & Framer Build</div>
+        </div>
+      </div>
+    </div>
+    <div class="rcard">
+      <div class="rcard-stars">★★★★★</div>
+      <p class="rcard-text">"forma® genuinely cares about outcomes, not just deliverables. They pushed back on our brief in the best way and the final product is so much stronger for it."</p>
+      <div class="rcard-footer">
+        <div class="rcard-av">🙋‍♀️</div>
+        <div>
+          <div class="rcard-name">Priya Nair — CPO, Kova Studios</div>
+          <div class="rcard-co">UI/UX Design</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+  <div class="sec-header reveal">
+    <div>
+      <div class="sec-tag">/007/ — Get in touch</div>
+      <h2 class="sec-h2">Let's build<br><em>something great</em></h2>
+    </div>
+  </div>
+  <div class="contact-wrap reveal">
+    <div class="contact-left">
+      <p>We take on 3–4 new projects per quarter and we're selective about who we work with. If you have a real problem and want a real solution — let's talk.</p>
+      <div class="cinfo-list">
+        <div class="cinfo">
+          <div class="cinfo-ico">✉</div>
+          <div>
+            <div class="cinfo-lbl">Email</div>
+            <div class="cinfo-val"><a href="mailto:hello@forma.studio">hello@forma.studio</a></div>
+          </div>
+        </div>
+        <div class="cinfo">
+          <div class="cinfo-ico">📍</div>
+          <div>
+            <div class="cinfo-lbl">Location</div>
+            <div class="cinfo-val">Remote-first — Europe & Central Asia</div>
+          </div>
+        </div>
+        <div class="cinfo">
+          <div class="cinfo-ico">⏱</div>
+          <div>
+            <div class="cinfo-lbl">Response time</div>
+            <div class="cinfo-val">Within 24 hours, always</div>
+          </div>
+        </div>
+        <div class="cinfo">
+          <div class="cinfo-ico">📅</div>
+          <div>
+            <div class="cinfo-lbl">Next availability</div>
+            <div class="cinfo-val" style="color:var(--accent);font-weight:600">3 slots open — Q3 2025</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cform">
+      <div class="cform-title">Start a project</div>
+      <div class="cform-sub">We'll respond within 24 hours</div>
+      <form onsubmit="hSub(event)">
+        <div class="frow">
+          <div class="fg"><label class="flbl">Name</label><input type="text" class="finp" placeholder="Your name"></div>
+          <div class="fg"><label class="flbl">Email</label><input type="email" class="finp" placeholder="you@company.com"></div>
+        </div>
+        <div class="fg"><label class="flbl">Company / Project</label><input type="text" class="finp" placeholder="Company or project name"></div>
+        <div class="fg">
+          <label class="flbl">What do you need?</label>
+          <select class="fsel">
+            <option value="" disabled selected>Select a service</option>
+            <option>Brand Identity</option>
+            <option>Web Design & Dev</option>
+            <option>UI/UX Design</option>
+            <option>Motion & Animation</option>
+            <option>Full project — not sure yet</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label class="flbl">Budget</label>
+          <select class="fsel">
+            <option value="" disabled selected>Approximate budget</option>
+            <option>Under $5,000</option>
+            <option>$5,000 – $15,000</option>
+            <option>$15,000 – $30,000</option>
+            <option>$30,000+</option>
+          </select>
+        </div>
+        <div class="fg"><label class="flbl">Tell us about your project</label><textarea class="ftxt" placeholder="What are you building, what's the challenge, when do you need it..."></textarea></div>
+        <button type="submit" class="fsub">Send message →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-top">
+    <div>
+      <div class="ft-logo">forma<sup>®</sup></div>
+      <div class="ft-tagline">Design & Brand Studio</div>
+      <p class="ft-desc">We make brands that people remember and websites that turn visitors into customers.</p>
+      <div class="ft-socials">
+        <a href="#" class="ftsoc">𝕏</a>
+        <a href="#" class="ftsoc">in</a>
+        <a href="#" class="ftsoc">Be</a>
+        <a href="#" class="ftsoc">Dr</a>
+      </div>
+    </div>
+    <div>
+      <div class="ft-col-h">Studio</div>
+      <ul class="ft-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Case Studies</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="ft-col-h">Services</div>
+      <ul class="ft-links">
+        <li><a href="#services">Brand Identity</a></li>
+        <li><a href="#services">Web Design</a></li>
+        <li><a href="#services">UI / UX</a></li>
+        <li><a href="#services">Motion</a></li>
+        <li><a href="#services">Digital Marketing</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="ft-col-h">Contact</div>
+      <ul class="ft-links">
+        <li><a href="mailto:hello@forma.studio">hello@forma.studio</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">Dribbble</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bottom">
+    <div class="ft-copy">© 2025 forma® Studio. All rights reserved.</div>
+    <div class="ft-crafted">Crafted with <span>♥</span> — Remote-first studio</div>
+  </div>
+</footer>
+
+<a href="#contact" class="float">Let's talk →</a>
+
+<script>
+// Live time
+function updateTime() {
+  const now = new Date();
+  const h = String(now.getHours()).padStart(2,'0');
+  const m = String(now.getMinutes()).padStart(2,'0');
+  const el = document.getElementById('navTime');
+  if (el) el.textContent = `Local ${h}:${m}`;
+}
+updateTime(); setInterval(updateTime, 1000);
+
+// Nav scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').style.borderBottomColor = scrollY > 20 ? 'rgba(20,18,16,.12)' : 'rgba(20,18,16,.1)';
+});
+
+// Hamburger
+document.getElementById('hbg').addEventListener('click', () => {
+  document.getElementById('mobNav').classList.toggle('open');
+});
+document.querySelectorAll('.mob-nav a').forEach(a => a.addEventListener('click', () => {
+  document.getElementById('mobNav').classList.remove('open');
+}));
+
+// Reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// Form
+function hSub(e) {
+  e.preventDefault();
+  const b = e.target.querySelector('.fsub');
+  b.textContent = '✓ Message sent — we\'ll be in touch soon!';
+  b.style.background = '#2a7a4a';
+  setTimeout(() => { b.textContent = 'Send message →'; b.style.background = ''; }, 4000);
+}
+</script>
+</body>
+</html>
